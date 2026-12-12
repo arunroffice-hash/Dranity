@@ -43,8 +43,47 @@ a.mod:hover,a.mod:focus-visible{transform:translateY(-4px);box-shadow:0 18px 40p
 <nav class="mods" aria-label="Modules">
 <div class="mod soon" aria-disabled="true" style="--c:linear-gradient(160deg,#34c759,#248a3d)"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V11M12 11c0-4 3-6 7-6 0 4-3 6-7 6zM12 14c0-3-2-5-6-5 0 3 2 5 6 5z"/></svg></span><h2>The Farm</h2><p>Setup coming later</p><span class="badge">Coming soon</span></div>
 <a class="mod" href="#projects" style="--c:linear-gradient(160deg,#3a9dff,#5e5ce6)"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span><h2>Projects</h2><p>Services, platform and process</p><span class="badge" style="background:rgba(10,132,255,.25);color:#64d2ff">Open</span></a>
-<div class="mod soon" aria-disabled="true" style="--c:linear-gradient(160deg,#ff9f0a,#e8830c)"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5 5L3 18l3 3 6.7-6.7a4 4 0 0 0 5-5l-2.4 2.4-2.6-.6-.6-2.6z"/></svg></span><h2>Tools</h2><p>Setup coming later</p><span class="badge">Coming soon</span></div>
+<a class="mod" href="#tools" style="--c:linear-gradient(160deg,#ff9f0a,#e8830c)"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5 5L3 18l3 3 6.7-6.7a4 4 0 0 0 5-5l-2.4 2.4-2.6-.6-.6-2.6z"/></svg></span><h2>Tools</h2><p>Stock take and calculator</p><span class="badge" style="background:rgba(10,132,255,.25);color:#64d2ff">Open</span></a>
 </nav></main>
+<style>
+#tools,#calculator{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:32px 16px;text-align:center;background:radial-gradient(ellipse at 80% 10%,rgba(94,92,230,.35),transparent 55%),radial-gradient(ellipse at 10% 100%,rgba(10,132,255,.25),transparent 55%),var(--bg)}
+.back{position:absolute;top:18px;left:18px;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.1);font-size:13px}
+.back:hover{background:rgba(255,255,255,.18)}
+#tools,#calculator{position:relative}
+.panel h1{font-size:clamp(28px,4vw,40px);margin:0}.panel .hsub{color:var(--muted);margin-top:4px}
+.mods.two{grid-template-columns:repeat(2,minmax(0,1fr));max-width:640px}
+@media(max-width:640px){.mods.two{grid-template-columns:1fr}}
+.panel .calc{width:min(330px,100%);text-align:left;align-self:center;margin:0 auto}
+.calc .disp{background:#000;padding:10px 18px 14px;text-align:right;min-height:104px;display:grid;align-content:end;overflow:hidden}
+.calc .expr{color:var(--muted);font-size:14px;min-height:20px}
+.calc .num{font:300 46px var(--display);line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:clip}
+.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#0e0f13}
+.keys button{border:0;background:#3a3c44;color:#fff;font:400 22px var(--body);padding:17px 0;cursor:pointer}
+.keys button:hover{filter:brightness(1.15)}.keys button:active{filter:brightness(1.4)}
+.keys .fn{background:#5a5d68}.keys .op{background:#ff9f0a;font-size:26px}.keys .op.on{background:#fff;color:#ff9f0a}
+.keys .zero{grid-column:span 2;text-align:left;padding-left:26px}
+</style>
+<div id="tools" class="panel" hidden>
+<a class="back" href="#home">&#8249; Home</a>
+<div><h1>Tools</h1><p class="hsub">Choose a tool</p></div>
+<nav class="mods two" aria-label="Tools">
+<a class="mod" href="https://stocktake-production-4385.up.railway.app" target="_blank" rel="noopener" style="--c:linear-gradient(160deg,#30a46c,#1f7a4d)"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6a1 1 0 0 1 1 1v1H8V5a1 1 0 0 1 1-1zM8 6H6a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1h-2M9 14l2 2 4-4"/></svg></span><h2>Stock take</h2><p>Count and check warehouse stock</p><span class="badge" style="background:rgba(10,132,255,.25);color:#64d2ff">Opens in new tab</span></a>
+<a class="mod" href="#calculator" style="--c:linear-gradient(160deg,#ff9f0a,#e8830c)"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M12 12h2M16 12h0M8 16h2M12 16h2M16 16h0"/></svg></span><h2>Calculator</h2><p>Quick everyday calculations</p><span class="badge" style="background:rgba(10,132,255,.25);color:#64d2ff">Open</span></a>
+</nav>
+</div>
+<div id="calculator" class="panel" hidden>
+<a class="back" href="#tools">&#8249; Tools</a>
+<div><h1>Calculator</h1></div>
+<div class="win calc"><div class="bar"><i></i><i></i><i></i><span>Calculator</span></div>
+<div class="disp" aria-live="polite"><div class="expr" id="cexpr"></div><div class="num" id="cnum">0</div></div>
+<div class="keys" id="ckeys">
+<button class="fn" data-k="AC">AC</button><button class="fn" data-k="neg" aria-label="Plus minus">&#177;</button><button class="fn" data-k="pct" aria-label="Percent">%</button><button class="op" data-k="/" aria-label="Divide">&#247;</button>
+<button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button><button class="op" data-k="*" aria-label="Multiply">&#215;</button>
+<button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button><button class="op" data-k="-" aria-label="Subtract">&#8722;</button>
+<button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button><button class="op" data-k="+" aria-label="Add">+</button>
+<button class="zero" data-k="0">0</button><button data-k=".">.</button><button class="op" data-k="=" aria-label="Equals">=</button>
+</div></div>
+</div>
 <div id="projects" hidden>
 
 <style>
@@ -241,12 +280,35 @@ P.forEach((p,i)=>{for(let j=i+1;j<P.length;j++){const q=P[j],d=Math.hypot(p.x-q.
 g.fillStyle=`rgba(100,210,255,${.9*dim})`;g.fillRect(p.x-1.5,p.y-1.5,3,3)})}
 function tick(){const min=W>800?W*.4:0;P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;if(p.x<min||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1});draw();requestAnimationFrame(tick)}
 addEventListener("resize",size);size();if(!still)tick();
-const vh=document.getElementById("home"),vp=document.getElementById("projects");
-function route(){const h=location.hash.slice(1),home=(h===""||h==="home");
-vh.hidden=!home;vp.hidden=home;document.body.classList.toggle("on-home",home);
-if(home){scrollTo(0,0);return}
+const views=["home","tools","calculator","projects"].map(id=>document.getElementById(id));
+function route(){const h=location.hash.slice(1),v=(h===""||h==="home")?"home":(h==="tools"||h==="calculator")?h:"projects";
+views.forEach(el=>{el.hidden=el.id!==v});document.body.classList.toggle("on-home",v!=="projects");
+if(v!=="projects"){scrollTo(0,0);return}
 size();const el=h!=="projects"&&document.getElementById(h);el?el.scrollIntoView():scrollTo(0,0)}
 addEventListener("hashchange",route);route();
+const C={cur:"0",prev:null,op:null,fresh:true,err:false},cn=document.getElementById("cnum"),ce=document.getElementById("cexpr");
+const SYM={"+":"+","-":"\u2212","*":"\u00d7","/":"\u00f7"};
+function fmt(t){if(C.err)return"Error";if(t.length>12&&!isNaN(+t)&&t.indexOf("e")<0){const n=+t;return Math.abs(n)>=1e12?n.toExponential(5):String(parseFloat(n.toPrecision(12)))}return t}
+function compute(a,op,b){a=+a;b=+b;let r=op==="+"?a+b:op==="-"?a-b:op==="*"?a*b:b===0?NaN:a/b;if(!isFinite(r)){C.err=true;return"0"}return String(parseFloat(r.toPrecision(12)))}
+function show(){cn.textContent=fmt(C.cur);cn.style.fontSize=cn.textContent.length>9?"30px":"46px";ce.textContent=C.op&&C.prev!==null?fmt(C.prev)+" "+SYM[C.op]:"";
+document.querySelectorAll("#ckeys .op").forEach(b=>b.classList.toggle("on",C.fresh&&C.op===b.dataset.k&&b.dataset.k!=="="))}
+function press(k){
+if(C.err&&k!=="AC"){C.err=false;C.cur="0";C.prev=null;C.op=null;C.fresh=true}
+if(k>="0"&&k<="9"){if(C.fresh){C.cur=k;C.fresh=false}else if(C.cur.replace(/[-.]/g,"").length<12)C.cur=C.cur==="0"?k:C.cur+k}
+else if(k==="."){if(C.fresh){C.cur="0.";C.fresh=false}else if(C.cur.indexOf(".")<0)C.cur+="."}
+else if(k==="AC"){C.cur="0";C.prev=null;C.op=null;C.fresh=true;C.err=false}
+else if(k==="neg"){if(C.cur!=="0")C.cur=C.cur[0]==="-"?C.cur.slice(1):"-"+C.cur}
+else if(k==="pct"){C.cur=String(parseFloat((+C.cur/100).toPrecision(12)));C.fresh=true}
+else if(k==="="){if(C.op&&C.prev!==null){C.cur=compute(C.prev,C.op,C.cur);C.prev=null;C.op=null;C.fresh=true}}
+else{if(C.op&&C.prev!==null&&!C.fresh){C.cur=compute(C.prev,C.op,C.cur)}C.prev=C.cur;C.op=k;C.fresh=true}
+show()}
+document.getElementById("ckeys").addEventListener("click",e=>{const b=e.target.closest("button");if(b)press(b.dataset.k)});
+addEventListener("keydown",e=>{if(document.getElementById("calculator").hidden||e.ctrlKey||e.metaKey||e.altKey)return;
+const k=e.key;let m=null;if(/^[0-9.]$/.test(k)||"+-*/".indexOf(k)>=0)m=k;else if(k==="Enter"||k==="=")m="=";else if(k==="Escape"||k==="Delete")m="AC";else if(k==="%")m="pct";
+else if(k==="Backspace"){if(!C.fresh&&!C.err&&C.cur.length>1)C.cur=C.cur.slice(0,-1);else if(!C.err)C.cur="0";if(C.cur==="-")C.cur="0";show();e.preventDefault();return}
+if(m){e.preventDefault();press(m)}});
+show();
+
 
 </script>
 </body>
