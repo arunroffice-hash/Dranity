@@ -193,7 +193,8 @@ footer{padding:32px 0;color:var(--muted);font-size:13px}
 <div class="win"><div class="bar"><i></i><i></i><i></i><span>New enquiry</span></div><form id="f">
 <label>Name<input id="n" required autocomplete="name"></label>
 <label>Work email<input id="e" type="email" required autocomplete="email"></label>
-<label>Your challenge<textarea id="c" rows="4" required></textarea></label>
+<label>Your challenge<textarea id="c" rows="4" required maxlength="4000"></textarea></label>
+<input id="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
 <button class="btn" type="submit">Send enquiry</button>
 <p id="msg" role="status"></p>
 </form></div></div></section>
@@ -269,7 +270,10 @@ tabs.forEach(x=>x.setAttribute("aria-selected",x===t));
 const [h,d,l]=layers[t.dataset.k];
 pt.textContent=h;pd.textContent=d;pl.innerHTML=l.map(([a,b])=>`<li>${a}<b>${b}</b></li>`).join("");
 }));
-document.getElementById("f").addEventListener("submit",ev=>{ev.preventDefault();msg.textContent="Preview only: this form is not connected yet, so nothing was sent."});
+document.getElementById("f").addEventListener("submit",async ev=>{ev.preventDefault();const f=ev.target,b=f.querySelector("button");b.disabled=true;msg.textContent="Sending...";
+try{const r=await fetch("/api/enquiry",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({name:n.value,email:e.value,message:c.value,website:hp.value})});const d=await r.json().catch(()=>({}));
+if(r.ok&&d.ok){msg.textContent="Thank you. Your enquiry has been sent and we will reply by email.";f.reset()}else{msg.textContent=d.error||"Something went wrong. Please try again."}}
+catch(_){msg.textContent="Network error. Please check your connection and try again."}b.disabled=false});
 
 const cv=document.getElementById("net"),g=cv.getContext("2d"),still=matchMedia("(prefers-reduced-motion:reduce)").matches;
 let W,H,P=[];
