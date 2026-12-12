@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DRANITY</title>
+<meta name="claude:search" content="A corporate technology website for DRANITY that opens on a launcher with three modules (The Farm, Projects, Tools); Projects opens the company page with a dark macOS-style theme, a compact dense layout, window frames, a dock and animated network background. Visitors browse services, switch between platform layers, read the delivery process and try a demo contact form. Landing page, tech company site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Plan: single dark theme, blueprint grid, live network hero, ruled sections */
+:root{color-scheme:dark;--bg:#0b0d12;--panel:#17191f;--line:#2c2f38;--text:#f5f5f7;--muted:#a1a1a8;--accent:#0a84ff;--accent2:#64d2ff;
+--display:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter","Helvetica Neue",sans-serif;
+--body:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Helvetica Neue",sans-serif;
+--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{-webkit-font-smoothing:antialiased;padding-bottom:96px;background:var(--bg);color:var(--text);font:400 16px/1.65 var(--body)}
+h1,h2,h3{font-family:var(--display);line-height:1.15;text-wrap:balance}
+a{color:inherit;text-decoration:none}.wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}p{max-width:62ch}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<style>
+[hidden]{display:none!important}
+body.on-home{padding-bottom:0}
+#home{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;padding:32px 16px;text-align:center;background:radial-gradient(ellipse at 80% 10%,rgba(94,92,230,.35),transparent 55%),radial-gradient(ellipse at 10% 100%,rgba(10,132,255,.25),transparent 55%),var(--bg)}
+#home .hlogo{display:flex;align-items:center;gap:12px;font:700 30px var(--display);letter-spacing:.2em}
+#home .hsub{color:var(--muted);margin-top:6px;font-size:15px}
+.mods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;width:100%;max-width:900px}
+.mod{position:relative;display:grid;gap:10px;justify-items:center;padding:30px 20px;border-radius:20px;border:1px solid rgba(255,255,255,.1);background:linear-gradient(180deg,#1c1e25,#15171d);transition:transform .2s,box-shadow .2s;color:var(--text)}
+a.mod:hover,a.mod:focus-visible{transform:translateY(-4px);box-shadow:0 18px 40px rgba(0,0,0,.5);border-color:var(--accent)}
+.mod .ico{width:64px;height:64px;border-radius:16px;display:grid;place-items:center;background:var(--c)}
+.mod svg{width:32px;height:32px;fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.mod h2{font-size:20px;margin:0}.mod p{font-size:13px;color:var(--muted);margin:0}
+.mod.soon{opacity:.6;cursor:default}
+.badge{font-size:11px;padding:2px 10px;border-radius:999px;background:rgba(255,255,255,.1);color:var(--muted)}
+@media(max-width:640px){.mods{grid-template-columns:1fr}}
+</style>
+<main id="home">
+<div><div class="hlogo"><svg width="36" height="36" viewBox="0 0 28 28" aria-hidden="true"><path d="M14 2 25 8v12l-11 6-11-6V8z" fill="none" stroke="#0a84ff" stroke-width="1.8"/><path d="M10 9h4a5 5 0 0 1 0 10h-4z" fill="#64d2ff"/></svg>DRANITY</div><p class="hsub">Choose a module</p></div>
+<nav class="mods" aria-label="Modules">
+<div class="mod soon" aria-disabled="true" style="--c:linear-gradient(160deg,#34c759,#248a3d)"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V11M12 11c0-4 3-6 7-6 0 4-3 6-7 6zM12 14c0-3-2-5-6-5 0 3 2 5 6 5z"/></svg></span><h2>The Farm</h2><p>Setup coming later</p><span class="badge">Coming soon</span></div>
+<a class="mod" href="#projects" style="--c:linear-gradient(160deg,#3a9dff,#5e5ce6)"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span><h2>Projects</h2><p>Services, platform and process</p><span class="badge" style="background:rgba(10,132,255,.25);color:#64d2ff">Open</span></a>
+<div class="mod soon" aria-disabled="true" style="--c:linear-gradient(160deg,#ff9f0a,#e8830c)"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5 5L3 18l3 3 6.7-6.7a4 4 0 0 0 5-5l-2.4 2.4-2.6-.6-.6-2.6z"/></svg></span><h2>Tools</h2><p>Setup coming later</p><span class="badge">Coming soon</span></div>
+</nav></main>
+<div id="projects" hidden>
+
+<style>
+header{position:sticky;top:0;z-index:10;background:rgba(6,10,18,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;min-height:68px;gap:16px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font:700 19px var(--display);letter-spacing:.22em}
+nav{display:flex;gap:26px;font-size:14px;color:var(--muted);flex-wrap:wrap}nav a:hover{color:var(--accent)}
+.btn{display:inline-block;padding:12px 22px;border:1px solid var(--accent);border-radius:4px;font:500 14px var(--body);cursor:pointer;background:var(--accent);color:#03111c;transition:box-shadow .2s,transform .2s}
+.btn:hover{box-shadow:0 0 28px rgba(56,200,255,.45);transform:translateY(-1px)}
+.btn.ghost{background:transparent;color:var(--text);border-color:var(--line)}
+@media(max-width:700px){nav{order:3;width:100%;gap:18px;padding-bottom:12px}}
+</style>
+<header><div class="wrap nav">
+<a class="logo" href="#home" aria-label="DRANITY home"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M14 2 25 8v12l-11 6-11-6V8z" fill="none" stroke="#0a84ff" stroke-width="1.8"/><path d="M10 9h4a5 5 0 0 1 0 10h-4z" fill="#5b7cfa"/></svg>DRANITY</a>
+<nav><a href="#services">Services</a><a href="#platform">Platform</a><a href="#process">Process</a><a href="#contact">Contact</a></nav>
+<a class="btn" href="#contact">Book a consultation</a>
+</div></header>
+
+<style>
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);background:radial-gradient(ellipse at 78% 30%,rgba(91,124,250,.2),transparent 55%),linear-gradient(var(--line) 1px,transparent 1px) 0 0/100% 56px,var(--bg)}
+#net{position:absolute;inset:0;width:100%;height:100%}
+.hero .wrap{position:relative;padding-top:112px;padding-bottom:104px}
+.tag{font:500 13px var(--mono);color:var(--accent);margin-bottom:20px}
+h1{font-size:clamp(38px,6.4vw,76px);font-weight:700;max-width:14ch;letter-spacing:-.025em}
+h1 span{color:var(--accent)}
+.lead{margin:24px 0 34px;font-size:18px;color:var(--muted);max-width:52ch}
+.actions{display:flex;gap:14px;flex-wrap:wrap}
+</style>
+<section class="hero" id="top"><canvas id="net" aria-hidden="true"></canvas>
+<div class="wrap herogrid"><div>
+<div class="tag">Cloud · Data · AI · Security</div>
+<h1>Systems that keep your business <span>moving.</span></h1>
+<p class="lead">DRANITY designs, connects and runs the technology behind modern enterprises, from the first architecture sketch to round-the-clock operations.</p>
+<div class="actions"><a class="btn" href="#contact">Start a project</a><a class="btn ghost" href="#platform">Explore the platform</a></div>
+</div><div id="platform"><div class="plat">
+<div class="tabs" role="tablist" aria-label="Platform layers">
+<button class="tab" role="tab" aria-selected="true" data-k="0">Connect</button>
+<button class="tab" role="tab" aria-selected="false" data-k="1">Process</button>
+<button class="tab" role="tab" aria-selected="false" data-k="2">Insight</button>
+<button class="tab" role="tab" aria-selected="false" data-k="3">Protect</button>
+</div>
+<div class="win"><div class="bar"><i></i><i></i><i></i><span>DRANITY Platform</span></div><div class="console" role="tabpanel" aria-live="polite">
+<h3 id="pt">Connect</h3><p id="pd">Bring every system and device onto one integration fabric.</p>
+<ul id="pl"><li>Interfaces<b>REST, SFTP, EDI</b></li><li>Messaging<b>Event streams</b></li><li>Devices<b>Scanners, sensors</b></li></ul>
+</div></div></div></div></div></section>
+
+<style>
+.sec{padding:96px 0;border-bottom:1px solid var(--line)}
+h2{font-size:clamp(28px,3.6vw,42px);margin-bottom:14px}.sub{color:var(--muted);margin-bottom:44px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.card{background:var(--panel);padding:32px 28px;position:relative;transition:background .25s}
+.card::before{content:"";position:absolute;left:0;top:0;height:2px;width:0;background:var(--accent);transition:width .35s}
+.card:hover{background:#101a2f}.card:hover::before{width:100%}
+.card svg{width:34px;height:34px;fill:none;stroke:var(--accent);stroke-width:1.5;margin-bottom:22px}
+.card h3{font-size:18px;margin-bottom:10px}.card p{color:var(--muted);font-size:15px}
+@media(max-width:900px){.grid{grid-template-columns:1fr 1fr}}@media(max-width:600px){.grid{grid-template-columns:1fr}.sec{padding:68px 0}}
+</style>
+<section class="sec" id="services"><div class="wrap">
+<h2>What we build and run</h2><p class="sub">Six practices that work as one team, so nothing falls between vendors.</p>
+<div class="grid">
+<article class="card"><svg viewBox="0 0 32 32"><path d="M9 23h15a5 5 0 0 0 0-10 8 8 0 0 0-15-1 5.5 5.5 0 0 0 0 11z"/></svg><h3>Cloud engineering</h3><p>Migration, landing zones and cost control across public and hybrid cloud.</p></article>
+<article class="card"><svg viewBox="0 0 32 32"><rect x="9" y="9" width="14" height="14"/><path d="M13 3v6M19 3v6M13 23v6M19 23v6M3 13h6M3 19h6M23 13h6M23 19h6"/></svg><h3>Applied AI</h3><p>Forecasting, document processing and assistants grounded in your own data.</p></article>
+<article class="card"><svg viewBox="0 0 32 32"><path d="M16 3 27 7v8c0 7-5 12-11 14C10 27 5 22 5 15V7z"/><path d="m11 16 4 4 7-8"/></svg><h3>Cybersecurity</h3><p>Identity, zero-trust access, monitoring and incident response planning.</p></article>
+<article class="card"><svg viewBox="0 0 32 32"><circle cx="7" cy="16" r="4"/><circle cx="25" cy="7" r="4"/><circle cx="25" cy="25" r="4"/><path d="m11 14 10-5M11 18l10 5"/></svg><h3>Systems integration</h3><p>APIs and event pipelines that link ERP, warehouse, transport and finance systems.</p></article>
+<article class="card"><svg viewBox="0 0 32 32"><path d="M4 28h25M8 28V17M15 28V8M22 28V13"/></svg><h3>Data and analytics</h3><p>One trusted data model, with live dashboards your managers will actually read.</p></article>
+<article class="card"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="12"/><path d="M16 8v8l6 4"/></svg><h3>Managed operations</h3><p>Application support, release management and clear escalation paths.</p></article>
+</div></div></section>
+
+<style>
+.plat{display:grid;grid-template-columns:1fr 1.1fr;gap:40px}.plat>*{min-width:0}
+.tabs{display:flex;flex-direction:column;gap:8px}
+.tab{text-align:left;background:transparent;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:16px 20px;font:600 16px var(--display);cursor:pointer}
+.tab[aria-selected="true"]{color:var(--text);border-color:var(--accent);background:linear-gradient(90deg,rgba(56,200,255,.16),transparent)}
+.console{background:#03060c;border:1px solid var(--line);border-radius:6px;padding:28px}
+.console h3{font-size:22px;margin-bottom:10px}.console p{color:var(--muted)}
+.console ul{list-style:none;margin-top:22px;font:400 13px var(--mono)}
+.console li{display:flex;justify-content:space-between;gap:16px;border-top:1px solid var(--line);padding:11px 0}.console li b{color:var(--accent);font-weight:500;text-align:right}
+@media(max-width:800px){.plat{grid-template-columns:1fr}}
+</style>
+
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;border-top:1px solid var(--line);padding-top:24px;position:relative}
+.steps li::before{content:"0" counter(s);font:500 13px var(--mono);color:var(--accent);display:block;margin-bottom:12px}
+.steps li::after{content:"";position:absolute;top:-4px;left:0;width:7px;height:7px;background:var(--accent);box-shadow:0 0 12px var(--accent)}
+.steps h3{font-size:18px;margin-bottom:8px}.steps p{color:var(--muted);font-size:15px}
+@media(max-width:800px){.steps{grid-template-columns:1fr 1fr}}@media(max-width:480px){.steps{grid-template-columns:1fr}}
+</style>
+
+
+<style>
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:48px}.contact>*{min-width:0}
+form{display:grid;gap:14px}label{display:grid;gap:6px;font-size:13px;color:var(--muted)}
+input,textarea{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:4px;color:var(--text);padding:12px 14px;font:400 15px var(--body)}
+#msg{font-size:14px;color:var(--accent);min-height:1.5em}
+footer{padding:32px 0;color:var(--muted);font-size:13px}
+@media(max-width:800px){.contact{grid-template-columns:1fr}}
+</style>
+<section class="sec" id="contact"><div class="wrap contact">
+<div id="process"><h2>How an engagement runs</h2><p class="sub">Each stage ends with something you can review and sign off.</p><ol class="steps">
+<li><h3>Discover</h3><p>We map your systems, workflows and pain points, then agree on priorities.</p></li>
+<li><h3>Design</h3><p>You get the architecture, integration map, plan and acceptance criteria.</p></li>
+<li><h3>Deliver</h3><p>We build in short releases, test against real scenarios and train your users.</p></li>
+<li><h3>Operate</h3><p>We monitor, support and improve the solution after go-live.</p></li>
+</ol></div>
+<div class="win"><div class="bar"><i></i><i></i><i></i><span>New enquiry</span></div><form id="f">
+<label>Name<input id="n" required autocomplete="name"></label>
+<label>Work email<input id="e" type="email" required autocomplete="email"></label>
+<label>Your challenge<textarea id="c" rows="4" required></textarea></label>
+<button class="btn" type="submit">Send enquiry</button>
+<p id="msg" role="status"></p>
+</form></div></div></section>
+<footer><div class="wrap">© 2026 DRANITY. All rights reserved.</div></footer>
+
+<style>
+/* macOS look */
+header{background:rgba(30,31,36,.65);backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);border-color:rgba(255,255,255,.08)}
+.nav{min-height:56px}.logo{letter-spacing:.08em;font-size:17px}.logo path:first-child{stroke:var(--accent)}.logo path+path{fill:var(--accent2)}
+h1{letter-spacing:-.035em}h2{letter-spacing:-.025em}h3{letter-spacing:-.012em}
+.tag{font-family:var(--body);font-size:15px}
+.btn{border-radius:999px;color:#fff;border-color:transparent;font-weight:500}.btn.ghost{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.1);color:var(--text)}
+header .btn{padding:7px 16px;font-size:13px}.btn:hover{box-shadow:0 6px 22px rgba(10,132,255,.35)}
+.hero{background:radial-gradient(ellipse at 80% 15%,rgba(94,92,230,.38),transparent 55%),radial-gradient(ellipse at 15% 100%,rgba(10,132,255,.28),transparent 55%),var(--bg)}
+.sec,.hero{border-color:rgba(255,255,255,.06)}
+.grid{gap:18px;background:none;border:0}
+.card{border-radius:20px;border:1px solid rgba(255,255,255,.08);background:linear-gradient(180deg,#1c1e25,#15171d);transition:transform .25s,box-shadow .25s}
+.card::before{display:none}.card:hover{background:linear-gradient(180deg,#22252d,#181a21);transform:translateY(-4px);box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.card svg{width:52px;height:52px;padding:10px;border-radius:13px;stroke:#fff;background:linear-gradient(160deg,#3a9dff,#5e5ce6)}
+.win{border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.14);background:rgba(28,30,36,.9);box-shadow:0 30px 70px rgba(0,0,0,.55);align-self:start}
+.bar{display:flex;align-items:center;gap:8px;padding:12px 14px;background:#2a2c33;border-bottom:1px solid #0e0f13}
+.bar i{width:12px;height:12px;border-radius:50%;background:#ff5f57}.bar i:nth-child(2){background:#febc2e}.bar i:nth-child(3){background:#28c840}
+.bar span{flex:1;text-align:center;margin-right:52px;font-size:13px;font-weight:600;color:var(--muted)}
+.console{background:none;border:0;border-radius:0}.console ul{font-family:var(--body);font-size:14px}.console li b{color:var(--accent2)}
+.tabs{background:rgba(255,255,255,.04);border-radius:14px;padding:10px;gap:4px;align-self:start}
+.tab{border:0;border-radius:8px;padding:12px 16px;font-weight:500}.tab[aria-selected="true"]{background:var(--accent);color:#fff}
+.steps li{border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:24px;background:var(--panel)}.steps li::after{display:none}
+.steps li::before{font-family:var(--body);content:counter(s);width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:600}
+form{padding:24px}input,textarea{border-radius:9px;background:#101216}#msg{color:var(--accent2)}
+section[id]{scroll-margin-top:60px}
+.dock{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:20;display:flex;gap:10px;padding:9px;border-radius:22px;background:rgba(50,52,60,.55);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);box-shadow:0 16px 40px rgba(0,0,0,.5)}
+.dock a{position:relative;width:48px;height:48px;border-radius:12px;display:grid;place-items:center;background:var(--c);transition:transform .18s;transform-origin:bottom}
+.dock a:hover,.dock a:focus-visible{transform:scale(1.28) translateY(-4px)}
+.dock svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+.dock span{position:absolute;bottom:calc(100% + 12px);font-size:11px;padding:3px 9px;border-radius:6px;background:#2a2c33;opacity:0;pointer-events:none;white-space:nowrap}
+.dock a:hover span,.dock a:focus-visible span{opacity:1}
+@media(max-width:400px){.dock a{width:42px;height:42px}}
+</style>
+<style>
+/* compact layout */
+body{font-size:14px;line-height:1.45;padding-bottom:72px}.wrap{max-width:1480px;padding:0 14px}p{max-width:none}
+.nav{min-height:44px;gap:8px}nav{gap:18px}
+.hero .wrap{padding-top:16px;padding-bottom:16px}
+.herogrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:center}.herogrid>*{min-width:0}
+h1{font-size:clamp(30px,3.6vw,50px);max-width:none}.tag{margin-bottom:6px;font-size:13px}.lead{font-size:15px;margin:8px 0 14px;max-width:none}.btn{padding:8px 16px}
+.plat{grid-template-columns:130px 1fr;gap:8px}.tabs{padding:6px;align-self:stretch}.tab{padding:8px 10px;font-size:13px}
+.bar{padding:8px 10px}.console{padding:12px 14px}.console h3{font-size:16px;margin-bottom:2px}.console ul{margin-top:8px;font-size:13px}.console li{padding:5px 0}
+.sec{padding:14px 0}h2{font-size:20px;margin-bottom:2px}.sub{margin-bottom:10px}
+.grid{gap:8px}.card{display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-content:start;padding:12px;border-radius:12px}
+.card svg{width:36px;height:36px;padding:7px;border-radius:9px;margin:0;grid-row:span 2}.card h3{font-size:15px;margin:0}.card p{font-size:13px}
+.contact{gap:14px}.steps{grid-template-columns:1fr 1fr;gap:8px}.steps li{padding:10px 12px;border-radius:12px;display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-content:start}
+.steps li::before{width:22px;height:22px;font-size:12px;margin:0;grid-row:span 2}.steps h3{font-size:15px;margin:0}.steps p{font-size:13px}
+form{padding:12px;gap:8px;grid-template-columns:1fr 1fr}label{gap:3px;font-size:12px}label:nth-of-type(3),form .btn,#msg{grid-column:1/-1}
+input,textarea{padding:7px 10px;font-size:14px}textarea{height:64px}#msg{min-height:0}
+footer{padding:8px 0;font-size:12px}
+.dock{padding:6px;gap:7px;bottom:8px;border-radius:16px}.dock a{width:40px;height:40px;border-radius:10px}.dock svg{width:20px;height:20px}
+section[id]{scroll-margin-top:46px}#platform,#process{scroll-margin-top:52px}
+@media(max-width:900px){.herogrid{grid-template-columns:1fr}}
+@media(max-width:600px){.sec{padding:12px 0}}
+@media(max-width:480px){.plat{grid-template-columns:1fr}.tabs{flex-direction:row;flex-wrap:wrap}.steps,form{grid-template-columns:1fr}}
+</style>
+<div class="dock" role="navigation" aria-label="Dock"><a href="#home" aria-label="Home" style="--c:#0a84ff"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v9H4z"/></svg><span>Home</span></a><a href="#services" aria-label="Services" style="--c:#5e5ce6"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg><span>Services</span></a><a href="#platform" aria-label="Platform" style="--c:#30a46c"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5zM3 13l9 5 9-5"/></svg><span>Platform</span></a><a href="#process" aria-label="Process" style="--c:#e8830c"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg><span>Process</span></a><a href="#contact" aria-label="Contact" style="--c:#e5484d"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg><span>Contact</span></a></div>
+</div>
+<script>
+const layers=[
+["Connect","Bring every system and device onto one integration fabric.",[["Interfaces","REST, SFTP, EDI"],["Messaging","Event streams"],["Devices","Scanners, sensors"]]],
+["Process","Automate the workflows that move orders, stock and approvals.",[["Workflows","Rule-based routing"],["Exceptions","Alerts and queues"],["Audit","Full change history"]]],
+["Insight","Turn operational data into decisions while there is still time to act.",[["Dashboards","Live KPIs"],["Forecasts","Demand and capacity"],["Reports","Scheduled exports"]]],
+["Protect","Control who can do what, and know when something looks wrong.",[["Access","Roles and SSO"],["Data","Encrypted in transit and at rest"],["Recovery","Backups and failover"]]]];
+const tabs=document.querySelectorAll(".tab");
+tabs.forEach(t=>t.addEventListener("click",()=>{
+tabs.forEach(x=>x.setAttribute("aria-selected",x===t));
+const [h,d,l]=layers[t.dataset.k];
+pt.textContent=h;pd.textContent=d;pl.innerHTML=l.map(([a,b])=>`<li>${a}<b>${b}</b></li>`).join("");
+}));
+document.getElementById("f").addEventListener("submit",ev=>{ev.preventDefault();msg.textContent="Preview only: this form is not connected yet, so nothing was sent."});
+
+const cv=document.getElementById("net"),g=cv.getContext("2d"),still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+let W,H,P=[];
+function size(){const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0);
+P=Array.from({length:Math.min(80,W/15|0)},()=>({x:W*(W>800?.4+Math.random()*.6:Math.random()),y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35}));draw()}
+function draw(){g.clearRect(0,0,W,H);const dim=W>800?1:.4;
+P.forEach((p,i)=>{for(let j=i+1;j<P.length;j++){const q=P[j],d=Math.hypot(p.x-q.x,p.y-q.y);if(d<130){g.strokeStyle=`rgba(100,150,255,${(1-d/130)*.55*dim})`;g.beginPath();g.moveTo(p.x,p.y);g.lineTo(q.x,q.y);g.stroke()}}
+g.fillStyle=`rgba(100,210,255,${.9*dim})`;g.fillRect(p.x-1.5,p.y-1.5,3,3)})}
+function tick(){const min=W>800?W*.4:0;P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;if(p.x<min||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1});draw();requestAnimationFrame(tick)}
+addEventListener("resize",size);size();if(!still)tick();
+const vh=document.getElementById("home"),vp=document.getElementById("projects");
+function route(){const h=location.hash.slice(1),home=(h===""||h==="home");
+vh.hidden=!home;vp.hidden=home;document.body.classList.toggle("on-home",home);
+if(home){scrollTo(0,0);return}
+size();const el=h!=="projects"&&document.getElementById(h);el?el.scrollIntoView():scrollTo(0,0)}
+addEventListener("hashchange",route);route();
+
+</script>
+</body>
+</html>
